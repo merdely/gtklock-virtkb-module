@@ -1,7 +1,7 @@
 #include <linux/input-event-codes.h>
 #include "gtklock-module.h"
 #include "keyboard.h"
-#include "layout.mobintl.h"
+#include "layout.tablet.h"
 #include <gtk/gtk.h>
 #include <math.h>
 #include <stdbool.h>
@@ -103,8 +103,6 @@ static void key_pressed(GtkWidget *button, gpointer user_data) {
     }
   } else if (key_data->type == BackLayer) {
     create_keys(user_data, &layouts[Landscape]);
-  } else if (key_data->type == NextLayer) {
-    create_keys(user_data, &layouts[LandscapeSpecial]);
   } else if (key_data->type == Layout) {
     create_keys(user_data, key_data->layout);
   } else if (key_data->type == Compose) {
@@ -137,13 +135,13 @@ static void create_keys(struct Window *ctx, struct layout *l) {
       col += (int)(k->width * 4);
     } else {
       GtkWidget *button;
-      if (k->type == Compose || k->type == Mod) {
+      if (k->type == Compose || k->type == Mod || k->type == Layout) {
         button = gtk_toggle_button_new_with_label(k->label);
         gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(button), false);
         if (k->code == Shift) {
           gtk_toggle_button_set_active(GTK_TOGGLE_BUTTON(button),
                                        VIRTUAL_KEYBOARD(ctx)->shift);
-        } else if (k->type == Mod) {
+        } else if (k->type == Mod || k->type == Layout) {
           gtk_widget_set_sensitive(button, false);
         }
       } else {

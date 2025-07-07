@@ -26,11 +26,13 @@ clean:
 	@rm $(TRASH) | true
 
 install:
-	$(INSTALL) -d $(DESTDIR)$(LIBDIR)/gtklock
-	$(INSTALL) $(NAME) $(DESTDIR)$(LIBDIR)/gtklock/$(NAME)
+#	$(INSTALL) -d $(DESTDIR)$(LIBDIR)/gtklock
+#	$(INSTALL) $(NAME) $(DESTDIR)$(LIBDIR)/gtklock/$(NAME)
+	$(INSTALL) $(NAME) /home/mike/bin/$(NAME)
 
 uninstall:
-	rm -f $(DESTDIR)$(LIBDIR)/gtklock/$(NAME)
+#	rm -f $(DESTDIR)$(LIBDIR)/gtklock/$(NAME)
+	rm -f /home/mike/bin/$(NAME)
 
 $(NAME): $(OBJ)
 	$(LINK.c) -shared $^ $(LDLIBS) -o $@
